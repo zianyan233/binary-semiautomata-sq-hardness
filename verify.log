@@ -1,0 +1,8 @@
+Clocks: 88 sizes, 958 targets, 902572 complete runs, 12699 mask pairs.
+Checked 13 full-label statistics per size and 3413 complete tables.
+Adaptive replay: 256 query vertices and 196608 two-query trees.
+Pairs N=5, d=2: 1 connected graphs. At T=128, max |agreement - 1/N| = 3274614558222242772372997/1701411834604692317316873037158841057280 <= 1/2.
+Pairs N=6, d=8: 28 connected graphs. At T=128, max |agreement - 1/N| = 147880393159845790993050156543403727/255211775190703847597530955573826158592 <= 1/8.
+Pairs N=7, d=24: 276 connected graphs. At T=128, max |agreement - 1/N| = 2153423227002760020726643813920062155/2381976568446569244243622252022377480192 <= 1/24.
+Pairs N=8, d=144: 10296 connected graphs. At T=128, max |agreement - 1/N| = 3060856261956511634027023335991721663/1361129467683753853853498429727072845824 <= 1/144.
+PASS

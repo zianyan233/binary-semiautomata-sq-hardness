@@ -1,0 +1,19 @@
+Lean (version 4.33.1, x86_64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)
+ℹ [1016/1017] Built BinarySQ (33s)
+info: BinarySQ.lean:496:0: 'BinarySQ.prescribed' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: BinarySQ.lean:497:0: 'BinarySQ.unary' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: BinarySQ.lean:498:0: 'BinarySQ.bessel' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: BinarySQ.lean:499:0: 'BinarySQ.adaptive' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: BinarySQ.lean:500:0: 'BinarySQ.reply_valid' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: BinarySQ.lean:501:0: 'BinarySQ.permutes' depends on axioms: [propext, Quot.sound]
+info: BinarySQ.lean:502:0: 'BinarySQ.run_clock' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: BinarySQ.lean:503:0: 'BinarySQ.orthogonal' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: BinarySQ.lean:504:0: 'BinarySQ.energy_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: BinarySQ.lean:505:0: 'BinarySQ.separation' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: BinarySQ.lean:506:0: 'BinarySQ.card_state' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: BinarySQ.lean:507:0: 'BinarySQ.packing' depends on axioms: [propext, Quot.sound]
+info: BinarySQ.lean:508:0: 'BinarySQ.binary' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: BinarySQ.lean:509:0: 'BinarySQ.randomized' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: BinarySQ.lean:510:0: 'BinarySQ.table' depends on axioms: [propext, Classical.choice, Quot.sound]
+Build completed successfully (1017 jobs).
+PASS. 15 axiom reports. Standard axioms only.

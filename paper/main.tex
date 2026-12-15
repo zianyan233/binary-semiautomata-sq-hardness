@@ -1,0 +1,365 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[hmargin=27mm,top=24mm,bottom=25mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs}
+\usepackage[expansion=false]{microtype}
+\usepackage{xcolor}
+\definecolor{ink}{RGB}{20,63,96}
+\usepackage[colorlinks=true,allcolors=ink,pdfauthor={Yuanhongde Wang},
+pdftitle={Two letters suffice for statistical query hardness of semiautomata}]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\E}{\mathbb E}
+\newcommand{\R}{\mathbb R}
+\newcommand{\ind}{\mathbf 1}
+\newcommand{\norm}[1]{\left\lVert #1\right\rVert}
+\newcommand{\abs}[1]{\left\lvert #1\right\rvert}
+\newcommand{\SQ}{\operatorname{SQDim}}
+\setlength{\emergencystretch}{2em}
+\linespread{1.12}\raggedbottom
+\title{\vspace{-1.3cm}\bfseries\color{ink}Two letters suffice for statistical query\\hardness of semiautomata}
+\author{Yuanhongde Wang\\[-1pt]\small Independent researcher}
+\date{December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+The minimum alphabet size for statistical query hardness of learning
+semiautomata is two. A binary clock makes every initial state in a full
+copy of the clock compute a cyclic shift of a hidden parity. It gives a
+query lower bound exponential in $\min\{T,\lfloor N/2\rfloor\}$ at
+constant tolerance, where $T$ is the word length and $N$ the number
+of states. This also separates logarithmic from superlogarithmic
+lengths at inverse-polynomial tolerance. A second binary construction
+attains statistical query dimension at least $(N-3)!$ at polynomial
+length by mixing on ordered pairs of states. Both constructions use
+permutations and reveal the entire final state.
+\end{abstract}
+
+\section{Question and answer}
+Giapitzakis, Fountoulakis, Nichani and Lee~\cite[\S7, p.~12]{GFNL}
+ask \textit{What is the smallest alphabet size sufficient for SQ hardness?}
+The construction for their Theorem~16 uses an alphabet of order $N^3\log N$ and words of
+order $N^2\log N$. We use their Definitions~2--3 and the distribution of
+their \S4.
+
+A semiautomaton on $Q$, $|Q|=N$, specifies a map $\delta_z:Q\to Q$ for
+each letter. On input $x=(q_0,w)$, the learner must predict
+$f(x)=\delta_{w_{T-1}}\cdots\delta_{w_0}(q_0)$. The law of $x$ is uniform
+on $Q\times\Sigma^T$. A query $h(x,y)\in[-1,1]$ with tolerance $\eta$
+may receive any real within $\eta$ of $\E h(x,f(x))$.
+Error is the probability of an incorrect label on a fresh input.
+
+\begin{theorem}\label{thm:main}
+For $N\ge2$, $T\ge1$, put $m=\min\{T,\lfloor N/2\rfloor\}$.
+Suppose a binary learner uses at most $q$ adaptive queries of tolerances
+at least $\tau>0$ and achieves error $<1/8$ with probability at least
+$p$ on each target against every valid oracle. Then
+\[
+                    q\ \ge\ \tau^2(p\,2^m-1).
+\]
+The bound holds for permutation targets and unrestricted hypotheses.
+For a unary alphabet, $N^2$ queries of tolerance $1/(3N)$ suffice for
+zero error at any fixed length. Hence the minimum is two.
+\end{theorem}
+
+\noindent
+In particular $T=\lfloor N/2\rfloor$ already suffices. The different
+construction in Section~\ref{sec:pair} also meets the agreement
+criterion from~\cite[Definition~14]{GFNL}, which the clock need not meet.
+
+\newpage
+\section{A clock that works from every phase}
+Let $c=\lfloor N/(2m)\rfloor\ge1$ and $r=N-2mc$. Take $c$ copies of
+$\mathbb Z/m\mathbb Z\times\{0,1\}$, together with $r$ idle states.
+The active fraction $\alpha=2mc/N$ is greater than $1/2$, since
+$r<2m\le 2mc$. Index the targets by masks $a\in\{0,1\}^m$.
+The letter $z\in\{0,1\}$ fixes each idle state and acts by
+\[
+              (k,i,b)\longmapsto(k,i+1,b\oplus a_i z)
+\]
+on the active states. The predecessor phase determines the bit to undo,
+so each letter is a permutation. From $(k,i,b)$ the final label is
+\begin{equation}\label{eq:clock}
+  \left(k,i+T,\ b\oplus\bigoplus_{j=0}^{T-1}a_{i+j}w_j\right),
+\end{equation}
+where phase indices are reduced modulo $m$. This follows by induction
+on the number of letters. For example with $m=3$, $T=5$, $a=(1,0,0)$,
+the three phases toggle the bit by $w_0\oplus w_3$, $w_2$ and
+$w_1\oplus w_4$, respectively. Each phase observes the entire mask
+during the first three steps.
+
+For each $x$ let $y_0(x),y_1(x)$ be the two labels with the output
+copy and phase in~\eqref{eq:clock} and respective last bits $0,1$.
+At an idle input let both equal the initial state. Write $s_a(x)$ for
+$(-1)$ raised to the final bit in~\eqref{eq:clock}, or zero at an idle
+input. Use $\langle u,v\rangle=\E_x u(x)v(x)$.
+
+\begin{lemma}\label{lem:orth}
+The functions $s_a$ are orthogonal with squared norm $\alpha$.
+Different targets disagree with probability $\alpha/2$.
+\end{lemma}
+\begin{proof}
+Fix any active initial state and two distinct masks. There is a
+$j<m\le T$ with $a_{i+j}\ne a'_{i+j}$. Flipping only $w_j$ pairs
+equiprobable words with opposite products $s_a s_{a'}$. Repeated
+visits to a phase use different word coordinates and do not affect
+the pairing. On idle inputs the product is zero. The norm follows
+from $s_a^2=\ind_{\rm active}$. Finally, pointwise,
+\[
+       2\ind_{f_a\ne f_{a'}}=\ind_{\rm active}-s_as_{a'}.
+\]
+\end{proof}
+
+\begin{lemma}\label{lem:bias}
+For every bounded query define the reference value
+$R(h)=\E_x[(h(x,y_0(x))+h(x,y_1(x)))/2]$. Then
+\[
+       \sum_a\big(R(h)-\E h(x,f_a(x))\big)^2\le1 .
+\]
+\end{lemma}
+\begin{proof}
+Put $g(x)=(h(x,y_1(x))-h(x,y_0(x)))/2$. Even on idle inputs,
+the bias equals $b_a=\langle s_a,g\rangle$. Also $|g|\le1$.
+Expanding $0\le\norm{g-\sum_a b_a s_a}^2$ gives
+$(2-\alpha)\sum_a b_a^2\le\norm{g}^2\le1$. This bound allows arbitrary
+dependence on the initial state, word and all coordinates of the label.
+\end{proof}
+
+\newpage
+\section{Adaptive queries and the easy regimes}
+\begin{proof}[Proof of Theorem~\ref{thm:main}]
+For each mask $a$ fix an oracle $O_a$ that returns $R(h)$ whenever
+the bias has absolute value at most $\tau$, and otherwise returns the
+exact target expectation. This is legal for every requested tolerance
+at least $\tau$. These oracles are fixed before any learner coins.
+
+Fix the coins and follow the path on which the learner sees reference
+answers only. At each query at most $1/\tau^2$ masks can have a first
+deviation, by Lemma~\ref{lem:bias}. Consequently at most $q/\tau^2$
+masks leave this path. A learner specified only on feasible histories
+may be extended arbitrarily, with the same query cap, on other
+histories. Equivalently, stop the reference path once all masks have
+left it.
+
+All masks that stay on the path see the same hypothesis. By Lemma~\ref{lem:orth} their
+pairwise distance is at least $1/4$, so at most one can have error
+$<1/8$ against it. Thus the number of successes is at most
+$1+q/\tau^2$. Taking expectation over the learner's coins, the expected
+number of successes is at least $p2^m$. Explicitly, with $G_a$ denoting
+success against $O_a$,
+\[
+          p2^m \le \sum_a \Pr(G_a)
+          =\E\left[\sum_a \ind_{G_a}\right]
+          \le 1+q/\tau^2.
+\]
+Only a finite sum crosses the expectation, even for an arbitrary
+distribution of learner coins.
+
+For the unary case, more generally let the uniform input support
+have size $M$. For every input $u$ and label $v$ ask
+$\ind_{x=u,\,y=v}$. The expectation is $1/M$ if $f(u)=v$ and zero
+otherwise. Tolerance $1/(3M)$ and threshold $1/(2M)$ recover the
+whole table in $MN$ queries. A unary word of a prescribed length is
+unique, so $M=N$. The table gives an admissible hypothesis.
+\end{proof}
+
+\begin{corollary}\label{cor:length}
+For binary words of polynomially bounded length $T=T(N)$,
+$T=O(\log N)$ permits exact learning with polynomially many
+inverse-polynomial tolerance queries. For $T=\omega(\log N)$,
+even error $1/10$ and success probability $2/3$ require
+superpolynomially many queries at inverse-polynomial tolerance.
+\end{corollary}
+\begin{proof}
+The table has $M=N2^T$ inputs in the first regime. In the second,
+$m/\log N\to\infty$, so $2^m$ dominates every fixed power of $N$.
+Apply Theorem~\ref{thm:main}. The polynomial bound on $T$ ensures
+the same conclusion in the combined problem parameters.
+\end{proof}
+
+\paragraph{What the clock measures.}
+For two different masks the agreement probability is $1-\alpha/2$,
+which can be far from $1/N$. Every active input has only two candidate labels. Subtracting the input-dependent
+reference removes exactly the component common to all masks.
+This explains why applying the global $1/N$ criterion directly to
+the clock would lose the result. We next give a construction where
+the global criterion itself holds.
+\newpage
+\section{Factorial statistical query dimension}\label{sec:pair}
+For the same input law, Definition~14 of~\cite{GFNL} asks for a family
+of $d$ distinct concepts with
+\begin{equation}\label{eq:def}
+ \abs{\Pr[f(x)=f'(x)]-1/N}\le 1/d
+             \qquad(f\ne f').
+\end{equation}
+The largest such $d$ is the statistical query dimension. We give a
+second construction to show that the minimum alphabet remains attainable
+under this stronger requirement. In this section $\log$ is natural.
+
+\begin{theorem}\label{thm:factorial}
+For $N\ge5$ let $\ell$ be the largest odd integer at most $N-2$ and
+put $d=(N-2)!/\ell$. For binary permutation semiautomata,
+\[
+ \SQ\ge d\ge(N-3)!
+ \qquad\text{if}\qquad T\ge N\lceil 4N^6\log d\rceil .
+\]
+In particular the sufficient length is $O(N^8\log N)$, and
+$\log\SQ=\Theta(N\log N)$ in this range.
+\end{theorem}
+
+\paragraph{Two permutations.}
+On $Q=\mathbb Z/N\mathbb Z$ write $C(i)=i+1$. For each $\ell$-cycle
+$\gamma$ supported on $\{2,\ldots,N-1\}$ form $g=(0\ 1)\gamma$.
+There are $\binom{N-2}{\ell}(\ell-1)!=d$ choices. Define
+\[
+                        \delta_0=C,\qquad \delta_1=Cg ,
+\]
+with the rightmost map applied first. The odd cycle gives both the
+large family and a common power $g^\ell=(0\ 1)$.
+
+\begin{lemma}\label{lem:connected}
+For distinct choices $g,h$, put $U=C\times C$, $V=g\times h$.
+The undirected graph on $Q^2$ with edges $\{x,V_j x\}$ for
+$V_j=U^{-j}VU^j$, $0\le j<N$, is connected.
+\end{lemma}
+\begin{proof}
+Each $V_j^\ell$ acts on both coordinates by the same swap of
+$-j$ and $1-j$. Such swaps include all consecutive transpositions,
+which generate every permutation by adjacent sorting. Therefore
+paths connect any two diagonal vertices, and also any two
+off-diagonal vertices, by applying a common permutation to both
+coordinates. Choose $i$ with $g(i)\ne h(i)$. The $V_0$ edge from
+$(i,i)$ to $(g(i),h(i))$ joins the two sets.
+\end{proof}
+
+\paragraph{Why use a full cycle?}
+Under a common random word the process on pairs of states takes one step
+by $U$ or $UV$ with equal probability. In a frame rotated back by
+$U^j$ after $j$ steps, the next update averages the identity and
+$V_j$. A single such average may preserve many nonconstant vectors.
+Over $N$ steps the constraint from every edge of Lemma~\ref{lem:connected}
+appears. We quantify the joint effect next.
+
+\newpage
+\section{A contraction over one cycle}
+Identify a permutation $P$ with its matrix acting on column vectors by
+$P e_x=e_{Px}$. All norms here are Euclidean with counting measure.
+
+\begin{lemma}\label{lem:sweep}
+On $M\ge2$ points let $P_0,\ldots,P_{L-1}$ be permutations whose
+combined undirected graph is connected. If $\sum_x v_0(x)=0$ and
+$v_{j+1}=(I+P_j)v_j/2$, then
+\[
+             \norm{v_L}^2\le
+             \left(1-\frac{1}{2L^2M^2}\right)\norm{v_0}^2.
+\]
+\end{lemma}
+\begin{proof}
+The parallelogram identity and orthogonality of $P_j$ imply
+$\norm{v_{j+1}}^2+\norm{v_{j+1}-v_j}^2=\norm{v_j}^2$. Set
+$D=\norm{v_0}^2-\norm{v_L}^2=\sum_{j<L}\norm{v_{j+1}-v_j}^2$.
+By the triangle inequality and Cauchy--Schwarz,
+\[
+ \norm{(I-P_j)v_0}
+ \le 2\norm{v_0-v_j}+2\norm{v_j-v_{j+1}}
+ \le 2\sqrt{(j+1)D}.
+\]
+Hence $E=\sum_{j<L}\norm{(I-P_j)v_0}^2\le4L^2D$.
+This sum counts the squared difference along every graph edge at
+least once. A simple path between any two vertices has length at
+most $M-1$, so $(v_0(x)-v_0(y))^2\le(M-1)E$. By zero mean,
+\[
+  M\norm{v_0}^2
+    =\sum_{\{x,y\},\,x\ne y}(v_0(x)-v_0(y))^2
+    \le \binom M2(M-1)E,
+\]
+where the sum is over unordered pairs. Thus
+$\norm{v_0}^2\le M^2 E/2\le2L^2M^2D$, as claimed.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:factorial}]
+Let $\mu_j$ be the joint law after $j$ steps, $\pi$ the uniform law
+on $Q^2$, and $v_j=U^{-j}(\mu_j-\pi)$. Since
+$\mu_{j+1}=U(I+V)\mu_j/2$ and permutations preserve $\pi$,
+$v_{j+1}=(I+V_j)v_j/2$. The updates repeat every $N$ steps.
+Apply Lemmas~\ref{lem:connected} and~\ref{lem:sweep} with $L=N$,
+$M=N^2$. Each complete cycle contracts the squared norm by a factor at most
+$1-1/(2N^6)$. Each remaining update is nonexpansive. With
+$k=\lfloor T/N\rfloor$ we obtain
+\[
+       \norm{\mu_T-\pi}\le e^{-k/(4N^6)}\norm{\mu_0-\pi}.
+\]
+The initial law is uniform on the diagonal $\Delta$, whence
+$\norm{\mu_0-\pi}^2=1/N-1/N^2$. Taking an inner product with
+$\ind_\Delta$ of norm $\sqrt N$ bounds the left side of~\eqref{eq:def}
+as follows.
+\[
+  \abs{\mu_T(\Delta)-1/N}
+  =\abs{\langle\ind_\Delta,\mu_T-\pi\rangle}
+  \le \sqrt{1-1/N}\, e^{-k/(4N^6)}\le1/d.
+\]
+In particular the concepts are distinct
+since $1-1/N>1/d$. Finally there are at most $N^{2N}$ binary
+transition tables, giving the matching order for the logarithm.
+\end{proof}
+
+\newpage
+\section{Implications and verification}
+\paragraph{From agreement to queries.}
+For completeness, the factorial family also gives a direct query bound.
+Write $u_f(x)=e_{f(x)}-\mathbf1/N$ with the inner product of vector
+functions given by the expected dot product. The diagonal Gram entries
+are $1-1/N$ and the off-diagonal entries have absolute value at most
+$1/d$. For real numbers $b_f$, the bound
+$2|b_f b_{f'}|\le b_f^2+b_{f'}^2$ gives
+\[
+            \norm{\sum_f b_f u_f}^2\le 2\sum_f b_f^2.
+\]
+Use the reference $\E_x N^{-1}\sum_y h(x,y)$ and let $b_f$ be the
+true expectation minus this reference. With $H(x)=(h(x,y))_{y\in Q}$
+we get $\sum_f b_f^2=\langle H,\sum_f b_f u_f\rangle$ and
+$\norm{H}^2\le N$, hence $\sum_f b_f^2\le2N$. The pairwise distance
+is at least $1-1/N-1/d>1/4$ for $N\ge5$. The argument of
+Section~3 gives $q\ge\tau^2(pd-1)/(2N)$ under the same success
+requirement. We make no claim of an optimal mixing length.
+
+\paragraph{Exact finite checks.}
+The accompanying Python program evaluates~\eqref{eq:clock}
+independently of step-by-step simulation for $2\le N\le12$ and
+$1\le T\le8$. It checks all pairs of distinct masks, the centered
+query calculation, and small adaptive trees. For the second construction
+it counts trajectories in the original coordinates at $T=128$. Starting
+with one count on each diagonal vertex, each count is sent in full to
+both successors. If the final diagonal count is $A$, the test is
+$d|A-2^T|\le N2^T$. The following rows cover all distinct pairs.
+\begin{center}
+\begin{tabular}{rrrrr}
+\toprule
+$N$ & $\ell$ & $d$ & Connected graphs & Pairs passing the test\\
+\midrule
+5 & 3 & 2 & 1 & 1\\
+6 & 3 & 8 & 28 & 28\\
+7 & 5 & 24 & 276 & 276\\
+8 & 5 & 144 & 10,296 & 10,296\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\paragraph{Formal scope.}
+The Lean development treats the clock, finite averages, the adaptive
+bound for deterministic trees and finite random mixtures, and the
+uniform table test. The asymptotic conclusions, arbitrary random seeds
+by expectation, and the additional factorial construction are arguments
+on paper. AI assistance was used for the proofs, writing, formalization
+and internal review.
+
+\begin{thebibliography}{1}
+\bibitem{GFNL}
+G.~Giapitzakis, K.~Fountoulakis, E.~Nichani and J.~D.~Lee.
+\href{https://proceedings.mlr.press/v336/giapitzakis26a.html}{On the
+Statistical Query Complexity of Learning Semiautomata: a Random Walk
+Approach}. \emph{Proceedings of the 39th Conference on Learning Theory},
+PMLR \textbf{336} (2026), 2639--2678.
+\end{thebibliography}
+\end{document}
+
