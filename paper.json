@@ -20,5 +20,6 @@
     }
   ],
   "verification": "Lean 4.33.1 checks the binary clock, orthogonality, query bound for adaptive trees and finite random mixtures, and unary table recovery. The factorial construction and arbitrary-randomness extension are paper proofs.",
-  "aiDisclosure": "AI tools assisted research, writing, formalization and independent internal checks; this was not external peer review."
+  "aiDisclosure": "AI tools assisted research, writing, formalization and independent internal checks; this was not external peer review.",
+  "zenodoDoi": "10.5281/zenodo.25265269"
 }
