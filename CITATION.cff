@@ -1,27 +1,25 @@
 cff-version: 1.2.0
-message: "Please cite the preprint if you use the proof or verification artifacts."
+message: "If you use this preprint, please cite it as follows."
 title: "Two letters suffice for statistical query hardness of semiautomata"
+type: software
 authors:
   - family-names: Wang
     given-names: Yuanhongde
-    orcid: https://orcid.org/0009-0002-0915-1481
-    website: https://github.com/zianyan233
-version: 1.0.0
-date-released: "2026-12-15"
-type: software
+    orcid: "https://orcid.org/0009-0002-0915-1481"
+version: "1.0.0"
+date-released: 2026-12-15
 license: MIT
-keywords:
-  - statistical queries
-  - semiautomata
-  - permutation automata
-  - learning theory
-  - Lean 4
-preferred-citation:
-  type: unpublished
-  title: "Two letters suffice for statistical query hardness of semiautomata"
-  authors:
-    - family-names: Wang
-      given-names: Yuanhongde
-      orcid: https://orcid.org/0009-0002-0915-1481
-  year: 2026
-  notes: "Independent preprint, December 2026."
+references:
+  - type: conference-paper
+    title: "On the Statistical Query Complexity of Learning Semiautomata: a Random Walk Approach"
+    authors:
+      - family-names: Giapitzakis
+        given-names: George
+      - family-names: Fountoulakis
+        given-names: Kimon
+      - family-names: Nichani
+        given-names: Eshaan
+      - family-names: Lee
+        given-names: Jason D.
+    year: 2026
+    url: "https://proceedings.mlr.press/v336/giapitzakis26a.html"

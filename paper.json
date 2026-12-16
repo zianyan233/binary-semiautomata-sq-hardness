@@ -1,0 +1,24 @@
+{
+  "title": "Two letters suffice for statistical query hardness of semiautomata",
+  "authors": [
+    {
+      "name": "Yuanhongde Wang",
+      "orcid": "0009-0002-0915-1481"
+    }
+  ],
+  "date": "2026-12-15",
+  "status": "preprint",
+  "version": "1.0.0",
+  "license": "MIT",
+  "pdf": "paper/main.pdf",
+  "tex": "paper/main.tex",
+  "abstract": "The minimum alphabet size for statistical query hardness is two, even for permutations with a uniform observed initial state and the entire final state as the label. A binary parity clock gives an exponential query lower bound, whereas the unary case permits exact table recovery.",
+  "problemSources": [
+    {
+      "label": "COLT 2026 · George Giapitzakis, Kimon Fountoulakis, Eshaan Nichani and Jason D. Lee, §7, p. 12, minimal alphabet size",
+      "url": "https://raw.githubusercontent.com/mlresearch/v336/main/assets/giapitzakis26a/giapitzakis26a.pdf#page=12"
+    }
+  ],
+  "verification": "Lean 4.33.1 checks the binary clock, orthogonality, query bound for adaptive trees and finite random mixtures, and unary table recovery. The factorial construction and arbitrary-randomness extension are paper proofs.",
+  "aiDisclosure": "AI tools assisted research, writing, formalization and independent internal checks; this was not external peer review."
+}

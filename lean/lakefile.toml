@@ -1,5 +1,4 @@
-name = "binary_semiautomata"
-version = "1.0.0"
+name = "BinarySQ"
 defaultTargets = ["BinarySQ"]
 
 [[require]]
